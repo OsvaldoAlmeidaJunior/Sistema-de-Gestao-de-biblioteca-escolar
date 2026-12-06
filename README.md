@@ -95,11 +95,11 @@ projeto-integrador-biblioteca-escolar/
 
 ## 👥 9. Integrantes do Grupo 17 e Divisão de Tarefas
 
-* **Integrante 1 — [Nome Completo]:** Liderança, alinhamento, problema e objetivo.
-* **Integrante 2 — [Nome Completo]:** Especificação e viabilidade dos requisitos funcionais (RF01 a RF05).
-* **Integrante 3 — [Nome Completo]:** Arquitetura conceitual e fluxo entre camadas.
-* **Integrante 4 — [Nome Completo]:** Planejamento das rotas e métodos HTTP do serviço REST.
-* **Integrante 5 — [Nome Completo]:** Definição da stack tecnológica e justificativa de nuvem.
+* **Integrante 1 — [ANDRE LUIZ REIS DOS SANTOS]:** Liderança, alinhamento, problema e objetivo.
+* **Integrante 2 — [GABRIEL BURGER]:** Especificação e viabilidade dos requisitos funcionais (RF01 a RF05).
+* **Integrante 3 — [GABRIELA RAMOS JOAQUIM]:** Arquitetura conceitual e fluxo entre camadas.
+* **Integrante 4 — [OSVALDO ALMEIDA JUNIOR]:** Planejamento das rotas e métodos HTTP do serviço REST.
+* **Integrante 5 — [PEDRO GABRIEL SOUZA TRINDADE]:** Definição da stack tecnológica e justificativa de nuvem.
 * **Integrante 6 — [Nome Completo]:** Cronograma, organização do GitHub e consolidação do PDF.
 * *(Integrantes 7 e 8 — [Nomes Completos, se houver]: Apoio em Requisitos/REST, Arquitetura e revisão final)*
 Os comentários não foram importados porque este arquivo é protegido por senha ou não pode ser analisado.
