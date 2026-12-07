@@ -1,0 +1,245 @@
+
+@baseUrl = http://127.0.0.1:5000/api
+
+# IDs existentes no banco
+@usuarioId = 3
+@livroId = 3
+@emprestimoId = 2
+
+# Dados exclusivos para novos cadastros
+@novoEmail = teste.completo.20261207@email.com
+@novoISBN = 9788535902778
+
+
+### ==================================================
+### 1. USUÁRIOS - CONSULTAS
+### ==================================================
+
+### 1.1 Listar todos os usuários
+GET {{baseUrl}}/usuarios
+
+
+### 1.2 Consultar usuário existente
+GET {{baseUrl}}/usuarios/{{usuarioId}}
+
+
+### 1.3 Consultar usuário inexistente (404)
+GET {{baseUrl}}/usuarios/99999
+
+
+### ==================================================
+### 2. USUÁRIOS - CADASTRO E VALIDAÇÕES
+### ==================================================
+
+### 2.1 Cadastrar novo usuário (201)
+POST {{baseUrl}}/usuarios
+Content-Type: application/json
+
+{
+    "nome": "Carlos Teste",
+    "email": "{{novoEmail}}"
+}
+
+
+### 2.2 Cadastrar usuário com e-mail duplicado (409)
+POST {{baseUrl}}/usuarios
+Content-Type: application/json
+
+{
+    "nome": "Carlos Teste Duplicado",
+    "email": "{{novoEmail}}"
+}
+
+
+### 2.3 Listar usuários após cadastro
+GET {{baseUrl}}/usuarios
+
+
+### ==================================================
+### 3. LIVROS - CONSULTAS
+### ==================================================
+
+### 3.1 Listar todos os livros
+GET {{baseUrl}}/livros
+
+
+### 3.2 Consultar livro existente
+GET {{baseUrl}}/livros/{{livroId}}
+
+
+### 3.3 Consultar livro inexistente (404)
+GET {{baseUrl}}/livros/99999
+
+
+### ==================================================
+### 4. LIVROS - CADASTRO E VALIDAÇÕES
+### ==================================================
+
+### 4.1 Cadastrar novo livro (201)
+POST {{baseUrl}}/livros
+Content-Type: application/json
+
+{
+    "titulo": "O Código Da Vinci",
+    "autor": "Dan Brown",
+    "codigo_isbn": "{{novoISBN}}",
+    "categoria": "Suspense",
+    "quantidade_disponivel": 5
+}
+
+
+### 4.2 Cadastrar livro com ISBN duplicado (409)
+POST {{baseUrl}}/livros
+Content-Type: application/json
+
+{
+    "titulo": "Livro Duplicado",
+    "autor": "Autor Teste",
+    "codigo_isbn": "{{novoISBN}}",
+    "categoria": "Teste",
+    "quantidade_disponivel": 2
+}
+
+
+### 4.3 Listar livros após cadastro
+GET {{baseUrl}}/livros
+
+
+### ==================================================
+### 5. EMPRÉSTIMOS - CONSULTAS
+### ==================================================
+
+### 5.1 Listar todos os empréstimos
+GET {{baseUrl}}/emprestimos
+
+
+### ==================================================
+### 6. EMPRÉSTIMOS - CADASTRO
+### ==================================================
+
+### 6.1 Criar empréstimo válido (201)
+POST {{baseUrl}}/emprestimos
+Content-Type: application/json
+
+{
+    "livro_id": {{livroId}},
+    "usuario_id": {{usuarioId}},
+    "data_prevista_devolucao": "2026-12-20"
+}
+
+
+### 6.2 Criar empréstimo com livro inexistente (404)
+POST {{baseUrl}}/emprestimos
+Content-Type: application/json
+
+{
+    "livro_id": 99999,
+    "usuario_id": {{usuarioId}},
+    "data_prevista_devolucao": "2026-12-20"
+}
+
+
+### 6.3 Criar empréstimo com usuário inexistente (404)
+POST {{baseUrl}}/emprestimos
+Content-Type: application/json
+
+{
+    "livro_id": {{livroId}},
+    "usuario_id": 99999,
+    "data_prevista_devolucao": "2026-12-20"
+}
+
+
+### 6.4 Criar empréstimo com data inválida (400)
+POST {{baseUrl}}/emprestimos
+Content-Type: application/json
+
+{
+    "livro_id": {{livroId}},
+    "usuario_id": {{usuarioId}},
+    "data_prevista_devolucao": "data-invalida"
+}
+
+
+### 6.5 Consultar empréstimos após cadastro
+GET {{baseUrl}}/emprestimos
+
+
+### ==================================================
+### 7. CONTROLE DE ESTOQUE
+### ==================================================
+
+### 7.1 Consultar livro antes da devolução
+GET {{baseUrl}}/livros/{{livroId}}
+
+
+### ==================================================
+### 8. DEVOLUÇÃO DE EMPRÉSTIMOS
+### ==================================================
+
+### 8.1 Devolver empréstimo existente
+PUT {{baseUrl}}/emprestimos/{{emprestimoId}}
+Content-Type: application/json
+
+{
+    "status": "devolvido"
+}
+
+
+### 8.2 Tentar devolver novamente (409)
+PUT {{baseUrl}}/emprestimos/{{emprestimoId}}
+Content-Type: application/json
+
+{
+    "status": "devolvido"
+}
+
+
+### 8.3 Consultar empréstimo após devolução
+GET {{baseUrl}}/emprestimos
+
+
+### 8.4 Consultar estoque após devolução
+GET {{baseUrl}}/livros/{{livroId}}
+
+
+### ==================================================
+### 9. TESTES DE RECURSOS INEXISTENTES
+### ==================================================
+
+### 9.1 Devolver empréstimo inexistente (404)
+PUT {{baseUrl}}/emprestimos/99999
+Content-Type: application/json
+
+{
+    "status": "devolvido"
+}
+
+
+### ==================================================
+### 10. CONSULTAS FINAIS
+### ==================================================
+
+### 10.1 Listar todos os usuários
+GET {{baseUrl}}/usuarios
+
+
+### 10.2 Listar todos os livros
+GET {{baseUrl}}/livros
+
+
+### 10.3 Listar todos os empréstimos
+GET {{baseUrl}}/emprestimos
+
+
+### ==================================================
+### 11. EXCLUSÃO (OPCIONAL)
+### Execute somente após os demais testes.
+### ==================================================
+
+### 11.1 Excluir usuário
+# DELETE {{baseUrl}}/usuarios/{{usuarioId}}
+
+
+### 11.2 Excluir livro
+# DELETE {{baseUrl}}/livros/{{livroId}}
